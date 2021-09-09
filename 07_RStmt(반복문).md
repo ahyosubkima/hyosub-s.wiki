@@ -98,7 +98,243 @@ for (;;) {
 **반복문 탈출을 위해 break를 사용한다**   
 break: 	현재 위치에서 가장 가까운switch문 또는 반복문 탈출.
 
+무한 루프시키고 for문 while문 안에서 break로 조건을 작성가능.
+
+## 중첩 for
+
+for, while 반복문 모두 중첩가능하다   
+
+예시
+
+```java
+for (int dan = 2; dan <= 9; dan++) {
+		System.out.printf("%d단\n",dan);
+		for (int j = 1; j <= 9; j++) {
+			System.out.printf("%d x %d = %d\n",dan,j,dan*j);
+			
+		}
+		System.out.println();
+	}
+
+//9x9단 n단 안의 for문 9번반복 되는 모습이다.
+
+```
+2중for문 연습문제   
+
+```java
+/*   
+	 * z   
+	 * z   
+	 * z z   
+	 * z z   
+	 * z z z   
+	 *    
+	 */
+
+```
+
+   
+코드   
+```java
+
+	for (int i = 1; i <= 5; i++) {
+			for (int j=3; j <= i; j++) {
+				if (j>=3) {
+					System.out.print("z");
+					j++;
+				}
+				
+				}
+			
+			
+			System.out.print("z");
+			System.out.println();
+			}
+			
+			System.out.println("-----------------");
+				
+//********* 다양한 방식으로 접근 가능하다********************
+
+			
+//			String z = "z";
+//			for (int i = 1; i <= 5; i++) {
+//
+//				// 라인
+//				for (int j = 1; j < 2; j++) {
+//
+//					System.out.print(z);
+//					if (i % 2 == 0) {
+//						z += "z";
+//					}
+//				}
+//				System.out.println("");
+//		
+//			}
+			
+//for (int i = 2; i < 7; i++) {
+//				
+//				for (int j = 0; j < i / 2; j++) {
+//					System.out.print("z ");
+//				}
+//				System.out.println();
+//			}
+```
+
+연습문제2
+
+```java
+	/*   
+	 * z   
+	 *  z   
+	 *   z   
+	 *    z   
+	 *     z   
+	 *    
+	 */
+```
 
 
+코드   
+```java	
+			for (int i = 1; i <= 5; i++) {
+				for (int j=1; j <= i; j++) {
+						System.out.print(" ");
+					
+					}
+				
+				
+				System.out.print("z");
+				System.out.println();
+				}
+```
+
+연습문제 3   
+
+```java
+		
+	/*
+	 * z    
+	 *    
+	 *   z   
+	 *    
+	 *     z   
+	 *        
+	 *       z   
+	 *        
+	 *         z
+	 */
+
+```
+
+
+코드   
+
+```java	
+			for (int i = 1; i <= 5; i++) {
+				for (int j=1; j <= i; j++) {
+						System.out.print(" ");
+					
+					}
+				
+				
+				System.out.print("z");
+				System.out.println();
+				System.out.println();
+				}
+
+```
+
+
+
+# 반복문 이용한 간단한 게임 만들기
+
+while문 이용하여 컴퓨터가 0~3사이 랜덤값을 뽑고, 컴퓨터가 뽑은 숫자와 일치할때까지 반복.   
+
+```java
+
+/ 0~3 사이 랜덤값
+	
+	Random r = new Random();
+	Scanner k = new Scanner(System.in);
+	
+	
+	int com = r.nextInt(4);
+	int mynum = 5;
+	
+	// 내가 입력한게 컴 숫자랑 일치할때까지 반복(맞추면끝)
+	
+	while (com != mynum) {
+		com = r.nextInt(4);
+		System.out.println(com);
+		System.out.println("입력하시오");
+		mynum = k.nextInt();
+	}
+	//while문 속에 랜덤뽑는코드가 있기떄문에 틀리면 계속 새로운 수를 랜덤생성한다
+
+//-------------
+
+
+        //랜덤 수를 밖에서 뽑았기때문에 한번뽑은 랜덤숫자가 정답을 맞출 때까지 유지된다.
+//	while (true) {
+//		
+//		System.out.println(com);
+//		System.out.println("입력하시오");
+//		mynum = k.nextInt();
+//		if (com == mynum) {
+//			break;
+//		}
+//	}
+	
+	
+	System.out.println("정답");
+	
+```
+
+while문에 if 사용하기   
+
+```java
+	
+/*if문 사용
+ * 
+ * 1. 상품등록 2. 상품검색 3.상품삭제  4.종료
+ * 
+ * 몇  번 입력(입력받기)
+ * 
+ * 1번 입력하면 '등록합니다 2번이면 ' 검색합니다
+ * 품명: (입력받기)<
+ * 
+ * 3번 입력하면 '삭제합니다
+ * 4번입력하면 프로그램종료
+ * 
+ * 그외 번호 입력시 입력오류 출력
+ */
+	Scanner k = new Scanner(System.in);
+	//
+	while (true) {
+		System.out.println("1. 상품등록 2. 상품검색 3.상품삭제  4.종료");
+		int a = k.nextInt();
+		if (a==1) {
+			System.out.println("등록합니다");
+			System.out.print("품명: ");
+			k.next();
+		}
+		else if (a==2) {
+			System.out.println("검색합니다");
+			System.out.print("품명: ");
+			k.next();
+		}
+		else if (a==3) {
+			System.out.println("삭제합니다");
+		}
+		else if (a==4) {
+			break;
+	}
+		else {
+		System.out.println("입력오류");
+		}
+	}// else if 대신 다중if사용시 if문 전부 다 확인후 반복이기때문에 else if가 더효율적이다.
+	
+
+```
 
 
