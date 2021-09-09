@@ -73,4 +73,32 @@ int sum = 0;
 
 ***
 
+## 반복문 무한루프
+for문, while문 모두 무한루르 시킬 수 있다.
+
+
+```java
+
+//for문 아무조건도 입력하지 않고도 실행가능.
+for (;;) {
+		System.out.println("for문 무한루프"+a);
+		a++;
+		if (a>10) {
+			break;	// for문 탈출
+		}
+
+		int b=0;
+	while (true) {
+		System.out.println("while문 무한루프"+b);
+		b++;
+		if (b>5) {
+			break; // while문 탈출.
+```
+
+**반복문 탈출을 위해 break를 사용한다**   
+break: 	현재 위치에서 가장 가까운switch문 또는 반복문 탈출.
+
+
+
+
 
