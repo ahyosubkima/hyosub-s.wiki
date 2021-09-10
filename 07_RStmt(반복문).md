@@ -72,9 +72,55 @@ int sum = 0;
 
 
 ***
+### while문 연습
+
+```java
+
+//while(반복조건)
+	
+	// 1+2+3.... 몇까지 더해야 1000이 넘나요?
+	
+	// 몇까지 더해야 10 넘나?
+	// 1+2+3+4+5 5까지더해야 10이상이 되는지 // 원리파악을 먼저할필요가 있다.
+	// 
+	int b=0;
+	int i=1;
+	while (b<10) {
+		b +=i;
+		i++;
+	}
+	System.out.println(b);
+	System.out.println(i-1);//4까지 더했을때 b값이 10이 됐고, 하나가 더해진 상태로빠져나왔기 때문에 그걸빼야함.
+
+// 10자리에 알고싶은 수를 넣으면 완료.
+	
+```
+### do -while   
+	 조건 여부와 상관 없이 한번은 실행 보장
+	
+```java
+
+	int kk = 0;
+	int ll = 0;
+	
+	do {
+		kk += 2;
+		ll++;
+	} while (kk<-100);
+System.out.println(kk);
+System.out.println(ll);
+
+```
+
+while에 불가 조건을 넣어도 1번은 실행한다.
+
+
+***
+
+
 
 ## 반복문 무한루프
-for문, while문 모두 무한루르 시킬 수 있다.
+for문, while문 모두 무한루프 시킬 수 있다.
 
 
 ```java
@@ -94,12 +140,19 @@ for (;;) {
 		if (b>5) {
 			break; // while문 탈출.
 ```
+
+
+
+
 ### 반복문탈출   
 
 **반복문 탈출을 위해 break를 사용한다**   
 break: 	현재 위치에서 가장 가까운switch문 또는 반복문 탈출.
 
 무한 루프시키고 for문 while문 안에서 break로 조건을 작성가능.
+
+***
+
 
 ## 중첩 for
 
@@ -404,4 +457,67 @@ Scanner k = new Scanner(System.in);
 
 ```
 
+***
+
+***
+
+***
+
+# 이중 for문 연습2
+구구단 세로로, 가로로 출력하기
+
+```java
+
+//구구단 세로로 출력
+	for (int dan = 2; dan < 10; dan++) {
+		for (int i = 1; i < 10; i++) {
+			
+			System.out.printf("%d x %d = %d",dan, i, dan*i);
+			System.out.println();
+		}
+		System.out.println("");
+	}
+	
+	
+	
+	// 구구단 가로로
+	for (int j = 1; j < 10; j++) {
+		for (int i = 2; i < 10; i++) {
+			
+			System.out.printf("%d x %d = %d		",i, j, i*j);
+					}
+		System.out.println("");
+	}
+```
+
+***
+
+달력출력하기
+
+```java
+
+	// 달력 세로 출력
+	// 2중 for문 switch case로 값 조절해서 세로로 뽑기
+	//			if문도 당연히 가능
+int dayMax = 0;
+for (int month = 1; month <= 12; month++) {
+switch (month) {
+case 1, 3, 5, 7, 8, 10, 12:
+	dayMax = 31;
+	break;
+case 4, 6, 9, 11:
+	dayMax = 30;
+	break;
+case 2:
+	dayMax = 28;
+	break;
+}
+for (int day = 1; day <= dayMax; day++) {
+	System.out.printf("%d월 %d일\n", month, day);
+}
+}
+
+```
+
+달력 가로출력 해서올리기
 
