@@ -94,6 +94,7 @@ for (;;) {
 		if (b>5) {
 			break; // while문 탈출.
 ```
+### 반복문탈출   
 
 **반복문 탈출을 위해 break를 사용한다**   
 break: 	현재 위치에서 가장 가까운switch문 또는 반복문 탈출.
@@ -334,6 +335,72 @@ while문에 if 사용하기
 		}
 	}// else if 대신 다중if사용시 if문 전부 다 확인후 반복이기때문에 else if가 더효율적이다.
 	
+
+```
+### break 와 continue
+
+	break 현재 위치에서 가장 가까운 swith문 또는 반복문 탈출.
+	
+
+        continue 현재 반복을 건너뛰고 증감식으로 넘어감.(다음 반복을 진행)
+
+예시
+```java
+for (int i = 1; i < 11; i++) {
+		if (i%2==1) {
+			continue; // continue 이후 진행하지 않고 돌아가 다음반복실행
+		}
+		System.out.println(i);
+	}
+
+```
+결과로2,4,6,8,10만 출력한다.   
+
+### 레이블   
+
+레이블 이름이 붙은 것을 break로 종료시킨다.   
+
+예시
+
+```java
+Scanner k = new Scanner(System.in);
+	
+	int ans = 0;
+	
+	aaa : for (int i = 0; i < 3; i++) {
+		
+	bbb : while (true) {
+	
+	System.out.println("정답은?");
+	ans = k.nextInt();
+	
+	switch (ans) {
+	case 1:
+		System.out.println("1번");
+		break;
+	case 2:
+		System.out.println("2번");
+		
+		break;
+	case 3:
+		System.out.println("3번");
+		
+		break;
+	case 4:
+		System.out.println("4번. 종료");
+		
+		//break bbb; //레이블 이름이 붙은 것을 종료시킴 (while문 탈출, for문에의해 추가반복3회)
+			break aaa; //for문 종료
+	default:
+		System.out.println("오류");
+		break;
+	}
+
+	}
+	
+	}
+
+
 
 ```
 
