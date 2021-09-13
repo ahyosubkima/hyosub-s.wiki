@@ -519,5 +519,62 @@ for (int day = 1; day <= dayMax; day++) {
 
 ```
 
-달력 가로출력 해서올리기
+**달력 가로출력  **  
 
+스위치 사용
+
+```java
+
+for (int day = 1; day <= 31; day++) {
+	
+	for (int month = 1; month <=12; month++) {
+		switch (month) {
+		case 2:
+			if (day>28) {
+				System.out.printf("\t\t|");
+				continue;
+			}
+			break;
+		case 4, 6, 9, 11:
+			if (day>30) {
+				System.out.printf("\t\t|");
+				continue;
+			}
+			break;
+
+		default:
+			break;
+		}
+		
+		
+		
+System.out.printf("\t%02d월%02d일 |",month,day);
+		
+	}
+	
+	System.out.println("");
+	
+	
+}
+	
+```
+
+if사용
+
+```java
+
+System.out.println("-----------------------");
+
+for (int day = 1; day < 32; day++) {
+	for (int month = 1; month < 13; month++) {
+		if ((month == 2 && day > 28) || ((month == 4 || month == 6 ||
+										month == 9 || month == 11) && day > 30)) {
+			System.out.print("\t\t|");
+			continue;
+		}
+		System.out.printf("  %d월 %d일 \t|", month, day);
+	}
+	System.out.println();
+}
+
+```
