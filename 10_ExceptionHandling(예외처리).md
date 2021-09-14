@@ -22,6 +22,8 @@
 	 			개발자 잘못은 아니나 대비책 필요.
 
 
+**try- catch 사용예시**
+
 ```java
 System.out.println("x: ");
 	int x = k.nextInt();
