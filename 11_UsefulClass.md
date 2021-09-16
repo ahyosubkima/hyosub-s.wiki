@@ -65,5 +65,81 @@ System.out.println(ss.substring(1, 4));
 
 ## 문자열 분리
 
+.split(",") : 콤마를 기준으로 '배열(array)에 담아준다.
 
+```java
+
+
+String sss = "사과,딸기,바나나";
+
+// 문자열 분리
+
+String[] sss2 = sss.split(",");// 콤마를 기준으로 배열에담음
+
+
+/// foreach sss3에 sss2배열을 순차적으로 출력(0,1,2)
+for (String sss3 : sss2) {
+	System.out.println(sss3);
+	
+}
+```
+StringTokenizer : String을 Token화한다. 쪼갠다.
+
+```java
+
+StringTokenizer st = new StringTokenizer(sss,","); //문자를 잘라주는 칼(문자열,나누는기준)
+System.out.println(st.nextToken()); //사과 //.nextToken()으로 잘려진 문장조각 확인
+System.out.println(st.nextToken()); //딸기
+System.out.println(st.nextToken()); //바나나
+
+```
+
+while문에 .hasMoreTokens로 token이 몇개인지 확인할 수 있다.
+
+
+```java
+StringTokenizer st2 = new StringTokenizer(sss, ",");
+while (st2.hasMoreTokens()) { //토큰이끝날때까지 반복
+	System.out.println(st2.nextToken());
+}
+
+```
+### 문자열 붙이기
+
+StringBuffer로 heap 영역에 큰 Buffer(박스) 를 만든뒤
+
+.append로 글자를 그 박스에 계속 담을 수 있다.
+
+string에 바로 +로 붙이는 것은 heap영역에 계속 지웠다 썼다를 반복하기 때문에 좋지 않음.
+
+```java
+//문자열 붙이기
+
+String s1 = "곧";
+
+//안 좋은 방법 계속해서 heap영역에 새로운 string값 생성(heap 영역에 지웠다 썼다 반복)
+s1 += "끝";
+s1 += "나";
+s1 += "네";
+s1 += "요";
+
+System.out.println(s1);
+
+StringBuffer sb = new StringBuffer();
+
+
+// 좋은 방법. 수정가능한 문자열 객체(heap영역에 만들어진 buffer에 추가하는 형식.)
+String s2 = "곧";
+sb.append(s2);
+sb.append("끝");
+sb.append("나");
+sb.append("네");
+sb.append("요");
+
+String s3 = sb.toString(); // string string buffer는 다르기떄문에 string에 string buffer 넣을 때는 변경필요.
+
+System.out.println(sb);
+System.out.println(s3);
+
+```
 
