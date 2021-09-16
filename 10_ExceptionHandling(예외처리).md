@@ -45,3 +45,9 @@ System.out.println("x: ");
 //catch (ArithmeticException e) /0으로 나눌수 없다
 //catch (ArrayIndexOutOfBoundsException e) / 배열길이를 벗어난 값을 입력했을때
 ```
+
+***
+## try catch 와 throw(던지기 차이)
+
+try 캐치는 발생한 메소드에서 문제해결.
+throw는 말 그대로 에러 발생확인을 메소드를 불러온 상위 메소드에서 해결하도록 하는 것.!
