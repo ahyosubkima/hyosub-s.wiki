@@ -143,3 +143,48 @@ System.out.println(s3);
 
 ```
 
+***
+
+## Java.util 날짜 입 출력.
+
+
+```java
+
+Date d= new Date();
+	System.out.println(d); // 현재 정보 출력
+	
+	//Date -> String
+	// y M d a h m s (연 월 일 am,pm 시간 분 초)
+	
+	SimpleDateFormat sdf = new SimpleDateFormat("MM월 / dd일 hh : mm"); //SDF로 형식지정
+	System.out.println(sdf.format(d)); //오늘 정보를 상기형식으로 출력
+	
+	String s = sdf.format(d); // String 형식이므로 string에 담아진다.
+	System.out.println(s);
+	
+	System.out.println("------------------------------");
+	
+	// Test
+	
+	// sdf2 ->  시 : 분 : 초 
+	// 콘솔에     20:10:15
+	
+	SimpleDateFormat sdf2 = new SimpleDateFormat("hh : mm : ss ");
+	System.out.println(sdf2.format(d));
+	
+	// String -> Date
+	
+	String s2 = "01/11-21";
+	
+	SimpleDateFormat sdf3 = new SimpleDateFormat("dd/MM-yy"); //s2가 어떤형식으로 되어있는 것인지를 설정
+	
+	try {
+		
+		Date d2 = sdf3.parse(s2); //반드시 예외처리 해줘야함 안그러면 에러.
+		System.out.println(d2);
+	} catch (ParseException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+
+```
