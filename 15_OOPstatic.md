@@ -1,4 +1,4 @@
-#static
+# static
 
 static으로 필드 혹은 메소드를 생성하게 되면 heap과 stack영역보다 앞선 static 영역에 저장되게된다.
 
