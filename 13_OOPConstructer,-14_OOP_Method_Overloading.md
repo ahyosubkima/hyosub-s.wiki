@@ -47,7 +47,7 @@ public Person(String name, String gender) {
 
 ```
 
-### 메소드 오버로딩 
+# 메소드 오버로딩 
 
 정수 몇 개를 넣든 다 더해주는 메소드 만들기.
 
