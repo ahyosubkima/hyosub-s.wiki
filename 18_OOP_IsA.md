@@ -120,5 +120,41 @@ public class EX04 {
 }
 
 ```
+### 하위클래스 생성자관련
 
+하위클래스 생성자 생성시 super();를 생략하면 자동으로 슈퍼클래스의 기본생성자를 호출한다.
+
+따라서 부모클래스에 기본생성자를 만들어 놓지 않았다면 에러가 발생한다.
+
+생성자를 만들때 기본생성자를 만들어 두는편이 좋은이유.
+
+필수인지 아닌지는 모르곘음.
+
+```java
+
+class Car03 {
+	public Car03() {
+		System.out.println("슈클 생성자(파라미터 없음)");
+	}
+
+	public Car03(String str) {
+		System.out.println("슈클 생성자 ->" + str);
+	}
+}
+
+class Sedan03 extends Car03 {
+	public Sedan03(String str) {
+		super(str); // 생략하면 자동으로 기본생성자 호출
+		System.out.println("섭클생성자->" + str);
+	}
+}
+
+public class EX03 {
+	public static void main(String[] args) {
+
+		Sedan03 sedan1 = new Sedan03("das");
+	}
+}
+
+```
 
