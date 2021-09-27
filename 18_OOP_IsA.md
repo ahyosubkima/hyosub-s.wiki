@@ -158,3 +158,23 @@ public class EX03 {
 
 ```
 
+### 재귀함수
+
+자기자신을 return 하는 것.
+
+```java
+import java.util.Random;
+
+public class Box extends Random {
+
+	@Override
+	public int nextInt(int value) {
+		// TODO Auto-generated method stub
+		int temp = super.nextInt(value);
+		if (temp % 2 == 0) {
+			return temp;
+		}
+		return nextInt(value); // if 문 불충족(홀 수) 일시 다시 뽑음
+	}
+}
+```
