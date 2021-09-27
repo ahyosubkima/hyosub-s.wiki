@@ -54,3 +54,77 @@ public class SportCar extends Car {
 }
 ```
 
+
+## 수퍼클래스 메소드 재정의 연습
+
+Car 클래스를 상위클래스로한 세단, 트럭클래스생성
+Car클래스에 300이상은 못 만들게하면 앞으로 확장성에 제약이 있으므로 각 하위클래스에 if문으로 제약을 건다.
+
+```java
+class Car06 {
+	int speed;
+
+	void upSpeed(int speed) {
+
+		this.speed += speed;
+		System.out.println("현재속도(슈클)" + this.speed);
+	}
+
+}
+
+class Sedan06 extends Car06 {
+
+	@Override
+	void upSpeed(int speed) {
+		// TODO Auto-generated method stub
+		super.upSpeed(speed);
+		if (this.speed > 200) {
+			this.speed = 200;
+			System.out.println("현재속도(섭클) =>" + this.speed);
+		}
+	}
+
+}
+
+class Truck06 extends Car06 {
+
+	@Override
+	void upSpeed(int speed) {
+		// TODO Auto-generated method stub
+		super.upSpeed(speed);
+		if (this.speed > 150) {
+			this.speed = 150;
+			System.out.println("현재속도(섭클) =>" + this.speed);
+		}
+	}
+
+}
+
+public class EX06 {
+	public static void main(String[] args) {
+
+		Truck06 truck1 = new Truck06();
+		Sedan06 sedan1 = new Sedan06();
+
+		truck1.upSpeed(200);
+		sedan1.upSpeed(200);
+	}
+}
+```
+
+콘솔 출력내용
+
+현재속도(슈클)200
+
+현재속도(섭클) =>150
+
+먼저 슈퍼클래스upspeed가 실행.-> if문으로 인하여 150으로 고정 되게 된다.
+***
+
+
+
+현재속도(슈클)200
+
+세단은 최고속도 200이므로 슈퍼클래스만 호출.
+
+
