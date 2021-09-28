@@ -68,7 +68,7 @@ public class OIMain3 {
 			Coffee3 coffee = null;  //coffee 인터페이스만듦
 			if (num == 1) {
 				coffee = new Espresso3(); 
-//인터페이스 자체는 생성자를 가질 수 없지만coffee3인터페이스를 상속받은 클래스의 ㅅ생성자는 coffee 인터페이스에 담을 수 있다.
+//인터페이스 자체는 생성자를 가질 수 없지만coffee3인터페이스를 상속받은 클래스의 생성자는 coffee 인터페이스에 담을 수 있다.
 				// continue;
 			} else if (num == 2) {
 				coffee = new Cafelatte3();
@@ -89,4 +89,10 @@ public class OIMain3 {
 			}
 			coffee.price();
 		}
+```
+coffee.name(), coffee.price()같은 형태이지만 다른값을 출력(다형성)
 
+요약하자면
+* 인터페이스 자체는 생성자를 가질 수 없다.
+* 인터페이스를 상속한 클래스의 생성자는 인터페이스에 담을 수 있다.
+* 인터페이스에 담아 통일 시키므로서 추후 확장성이 확보된다.
