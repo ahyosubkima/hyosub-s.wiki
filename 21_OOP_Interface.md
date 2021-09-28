@@ -96,3 +96,60 @@ coffee.name(), coffee.price()같은 형태이지만 다른값을 출력(다형�
 * 인터페이스 자체는 생성자를 가질 수 없다.
 * 인터페이스를 상속한 클래스의 생성자는 인터페이스에 담을 수 있다.
 * 인터페이스에 담아 통일 시키므로서 추후 확장성이 확보된다.
+
+## 인터페이스 다중상속
+
+인터페이스는 다중상속이 가능하다
+
+```java
+
+interface Car11 {
+	// String CAR_TYPE = "승용차";// 인터페이스에서는 속성은 상수밖에 쓸수가없다.
+
+	void work();
+
+	// 추상클래스 일반속성ㅇ 상수 ㅇ 일반메소드 ㅇ 추상메소드 ㅇ
+	// 인터페이스 x o x o
+	// 객체 생성 안됨
+
+	// 자바는 기본적으로 다중상속x. 인터페이스를 이용하면 다중상속가능
+}
+
+interface Cannon {
+	void fire();
+}
+
+interface MachineGun {
+	void shoot();
+}
+
+class Tank implements Car11, Cannon, MachineGun {
+
+	@Override
+	public void work() {
+		System.out.println("탱크가 굴러갑니다");
+	}
+
+	@Override
+	public void fire() {
+		System.out.println("대포발사");
+	}
+
+	@Override
+	public void shoot() {
+		System.out.println("기관총발사");
+	}
+}
+
+public class EX11 {
+	public static void main(String[] args) {
+
+		Tank tank1 = new Tank();
+
+		tank1.fire();
+		tank1.shoot();
+		tank1.work();
+
+	}
+}
+```
