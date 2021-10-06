@@ -322,3 +322,129 @@ html파일
 </html>
 
 ```
+
+
+***
+
+# CSS 활용하여 화면만들기 예제 2
+
+css파일
+```css
+body{
+    /* html 기본여백 없애기 */
+    margin: 0px;
+    padding: 0px;
+    background-color: rgba(255, 105, 180, 0.801);
+}
+
+#siteTbl{
+    position: fixed;
+    top: 0px;
+    width: 100%; /* 위치top으로고정하고 넓이 %로 꽉차게 */
+background-color: lightsteelblue;
+    
+}
+
+#siteTitle{
+    background-color: rgb(173, 146, 228);
+    font-size: 20pt;
+    color: midnightblue;
+    height: 60px;
+    font-weight: 900;
+}
+
+#siteTitle:hover{
+    color: goldenrod;
+}
+
+#siteMenuTbl{
+    width: 100%;
+    height: 50px;
+}
+
+#contentTbl{
+    margin-top: 120px;
+    width: 100%;
+    height: 600px;
+    background-color: ivory;
+}
+td{
+    text-align: center;
+}
+
+#titleImg{
+    width: 500px;
+    border-radius: 50px;
+    box-shadow:15px 15px 15px khaki;
+}
+
+.menuClass{
+    color: red;
+    text-decoration: none;
+}
+
+.menuClass:link{
+    color: rgb(173, 146, 228);
+    text-decoration: none;
+}
+
+.menuClass:visited{
+    color: royalblue;
+    text-decoration: none;
+}
+
+.menuClass:hover{
+    font-size: 18pt;
+    transition: font-size 0.3s ease-in;
+}
+
+```
+html파일
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+
+    <table  id="siteTbl">
+       <tr>
+        <td id="siteTitle">Khs's website</td> <!-- 테이블 첫행 첫열-->
+
+       </tr>
+       
+        <tr>
+            <td>
+                 <table  id="siteMenuTbl"> <!-- 두번째 행에 또 다른 테이블 넣음-->
+                    <tr>
+                        <td><a class="menuClass" href="">메뉴1</a></td>
+                        <td><a class="menuClass" href="">메뉴2</a></td>
+                        <td><a class="menuClass" href="">메뉴3</a></td>
+                        <td><a href="https://www.naver.com">네이버로</a></td>
+                    </tr>
+                </table>
+                </td>
+        </tr>
+            </table>        
+        <table  id="contentTbl">
+            <tr>
+                <td> <img id="titleImg" src="../강아지_갸우뚱.jpg" ></td>
+            </tr>
+        </table>
+
+
+</body>
+</html>
+```
+
+***
+
+출력화면
+
