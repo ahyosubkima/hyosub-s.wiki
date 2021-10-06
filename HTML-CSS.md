@@ -81,9 +81,138 @@ HTML은 DOM객체들로 구성, 홈페이지의 뼈대를 구성하는 '디자�
 </head>
 <body>
     <!-- 바디 사이에 작성한 내용이 표시된다-->
-    줄바꿈<br>
-    <p>문단 나눌때</p>
-    <button>버튼</button>
+    
+줄바꿈<br>
+    
+<p>문단 나눌때(단락)</p>
+    
+가로선, 한줄 바꾸기<hr> 
+    
+<button>버튼</button>
+    
+<b>글자 굵게</b>
+
+띄어쓰기:&nbsp;
+
+부등호
+a < b  a > b
+a&lt;b a&gt;b (a less than b a greater than b)
+
+<h1>제목용(제일큰놈)</h1>
+<h6>제목용(작음)</h6>
+
+<ol type="I"> <!--아이템 순서대로표시. 순서표현 타입으로 변경가능-->
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JS</li>
+</ol>
+
+<ul style="list-style: square;">  <!--순서없는 리스트-->
+    <li>쌀국수</li>
+    <li>볶음밥</li>
+    <li>짜장면</li>
 
 </body>
 </html>
+```
+
+### 이미지 및 동영상 등 가져오기
+
+img, video, embed DOM객체 사용
+
+```html
+    <!-- 
+        - 상대경로(.html 기준)
+            802호 기준 801호 어디 => 옆 강의장
+
+        ` 절대경로
+            801호 어디? => 서울 종로 코어빌딩 8층
+
+            .. : 한단계 위 폴더
+            . : 현재 폴더
+            / : 거기에
+     -->
+    <img title="귀요미" alt="강아지" src="../강아지_갸우뚱.jpg" width="300px">
+    <img src="../unnamed.jpg" width="300px">
+
+    <!-- .mp4 -->
+    <video autoplay controls loop src="Waves - 70796.mp4" width="400px"></video>
+    <!-- 그림 외 나머지 embed로 
+    비디오도 됨, PDF -->
+    <embed src="Waves - 70796.mp4" type="">
+```
+
+### table과 input 요소
+
+```html
+    <table border="1" style="width: 200px; height: 200px;">
+        <tr>
+            <td> 음식</td>       
+            <td>장소</td>
+        </tr>
+        <tr>
+            <td> 치킨</td>       
+            <td>종로</td>
+        </tr>
+        <tr>
+            <td> 피자</td>       
+            <td>강남</td>
+        </tr>
+
+    </table>
+
+    <table border="1" width="200" height="200">
+        <tr>
+            <td colspan="3">1</td>
+        
+
+        </tr>
+        <tr>
+            <td>4</td>
+            <td rowspan="2">5</td>
+            <td>6</td>
+
+        </tr>
+        <tr>
+            <td>7</td>
+            
+            <td>9</td>
+
+        </tr>
+    <table border="1" width="200" height="200">
+        <tr>
+            <td colspan="2">1</td>
+            <td rowspan="2">3</td>
+
+        </tr>
+        <tr>
+            <td rowspan="2">4</td>
+            <td>5</td>
+
+        </tr>
+        <tr>
+            <td colspan="2">8</td>
+        </tr>
+    </table>
+
+
+    <input type="text"> 1번 <br>
+    <input type="button" value="버튼"> 2번 <br>
+    <button>버튼</button> 3번 <br>
+    <input type="checkbox"> 4번 <br>
+    <input type="password"> 5번 <br>
+    <input type="file"> 6번 <br>
+    <input type="datetime-local"> 7번 <br>
+    <input type="radio"> 8번 <br>
+
+    <!-- 
+        값을 입력은 할 수 있는데
+        활용을 못함.
+        쓰려면 java, js 필요
+
+
+     -->
+```
+
+***
+
