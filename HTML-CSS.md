@@ -145,7 +145,7 @@ img, video, embed DOM객체 사용
 ### table과 input 요소
 
 ```html
-    <table border="1" style="width: 200px; height: 200px;">
+    <table border="1" style="width: 200px; height: 200px;"> <!-- 표만들기 <tr>행만들기 <td>열만들기-->
         <tr>
             <td> 음식</td>       
             <td>장소</td>
@@ -169,7 +169,7 @@ img, video, embed DOM객체 사용
         </tr>
         <tr>
             <td>4</td>
-            <td rowspan="2">5</td>
+            <td rowspan="2">5</td> 
             <td>6</td>
 
         </tr>
@@ -186,17 +186,18 @@ img, video, embed DOM객체 사용
 
         </tr>
         <tr>
-            <td rowspan="2">4</td>
+            <td rowspan="2">4</td> <!-- 2행차지 -->
             <td>5</td>
 
         </tr>
         <tr>
-            <td colspan="2">8</td>
+            <td colspan="2">8</td> <!-- 2열차지 -->
         </tr>
     </table>
 
+<!-- 다양한 인풋요소 아웃풋 스크린샷 참고-->
 
-    <input type="text"> 1번 <br>
+    <input type="text"> 1번 <br> 
     <input type="button" value="버튼"> 2번 <br>
     <button>버튼</button> 3번 <br>
     <input type="checkbox"> 4번 <br>
@@ -216,3 +217,5 @@ img, video, embed DOM객체 사용
 
 ***
 
+구현 내용
+![](https://user-images.githubusercontent.com/90039038/136179929-3269a3b7-d552-43d8-b97d-3e384e7883c1.png)
