@@ -248,3 +248,77 @@ html의 DOM객체에 디자인을 입힐 수 있는 언어.<style>돔 객체에 
 
 ***
 
+# 페이지 만들기 예제1
+
+css 파일
+```css
+
+a {
+    font-size: 60pt;
+}
+
+a:link{ <!-- a객체 link(방문전)-->
+    color: red;
+}
+
+a:visited{  <!-- a객체 link(방문후)-->
+    color: gold;
+}
+
+a, p{  <!-- a,p 객체 동시에-->
+    background-color: green;
+}
+
+p .a2{ <!--p객체 안의 a2클래스-->
+    font-weight: 900;
+}
+
+input{ 
+    width: 200px;
+    height: 50px;
+    border-color: hotpink;
+    border-width: 10px;
+    border-radius: 10px;
+    font-size: 30pt;
+}
+
+input:focus{ <!--인풋요소 선택했을때-->
+    background-color: khaki;
+    outline-color: lightseagreen;
+    width: 230px;
+    height: 60px;
+}
+```
+
+html파일
+```html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css2.css">
+</head>
+<style>
+    a{
+        font-size: 40pt;
+    }
+
+</style>
+<body>
+    
+    <a href="https://wwww.naver.com" style="font-size: 20pt;">네이버로</a>
+    <p><a href="https://wwww.naver.com" class="a2">다음으로</a>
+    </p>
+    <a href="https://nate.com">네이트</a>
+    <hr>
+    <input type=""><br>
+    <input>
+
+</body>
+</html>
+
+```
