@@ -261,19 +261,19 @@ a {
     font-size: 60pt;
 }
 
-a:link{ <!-- a객체 link(방문전)-->
+a:link{ /* a객체 link(방문전)*/
     color: red;
 }
 
-a:visited{  <!-- a객체 link(방문후)-->
+a:visited{  /* a객체 link(방문후) */
     color: gold;
 }
 
-a, p{  <!-- a,p 객체 동시에-->
+a, p{  /* a,p 객체 동시에 */
     background-color: green;
 }
 
-p .a2{ <!--p객체 안의 a2클래스-->
+p .a2{ /* p객체 안의 a2클래스 */
     font-weight: 900;
 }
 
@@ -286,7 +286,7 @@ input{
     font-size: 30pt;
 }
 
-input:focus{ <!--인풋요소 선택했을때-->
+input:focus{ /* 인풋요소 선택했을때 */
     background-color: khaki;
     outline-color: lightseagreen;
     width: 230px;
