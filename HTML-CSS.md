@@ -94,6 +94,8 @@ HTML은 DOM객체들로 구성, 홈페이지의 뼈대를 구성하는 '디자�
 
 띄어쓰기:&nbsp;
 
+<span>아무의미없음 따로 CSS설정시 필요</span>
+
 부등호
 a < b  a > b
 a&lt;b a&gt;b (a less than b a greater than b)
@@ -219,3 +221,30 @@ img, video, embed DOM객체 사용
 
 구현 내용
 ![](https://user-images.githubusercontent.com/90039038/136179929-3269a3b7-d552-43d8-b97d-3e384e7883c1.png)
+
+
+***
+# CSS
+
+CSS(Cascading Style Sheet)
+html의 DOM객체에 디자인을 입힐 수 있는 언어.<style>돔 객체에 작성하거나 .CSS파일을 작성하여 <link>로 연결.link로 연결하는 것이 정석   
+```html
+선택자{
+        속성명 : 값,
+        속성명 : 값,
+        ..
+    }
+
+    - 선택자 기본형```
+        태그명{} : 해당태그 전부에 적용
+        #id{} : id가 그거인 객체에 적용
+        .class{} : class가 그거인 객체'들'
+
+    - 선택자 상태형
+        기본형 :상태{}
+
+    -조합형
+```
+
+***
+
