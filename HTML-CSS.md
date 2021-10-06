@@ -14,7 +14,6 @@ HTML은 Visual Studio Code를 이용해서 작성하면 편리하다.
 코드 작성시 자동완성 html :5 선택
 
 
-***
 
 
 ```html
@@ -35,6 +34,7 @@ HTML은 Visual Studio Code를 이용해서 작성하면 편리하다.
 
 ```
 
+***
 ```
     <xxx> : 시작(오프닝) 태그 <xxx 속성명="값" 속성명="값" ..>
         yyy: 텍스트(내용)
