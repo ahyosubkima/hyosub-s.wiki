@@ -13,6 +13,10 @@ HTML은 Visual Studio Code를 이용해서 작성하면 편리하다.
 
 코드 작성시 자동완성 html :5 선택
 
+
+***
+
+
 ```html
 <!DOCTYPE html>
 <!-- HTML5 (원래 이자리에 버전 정보들 있음) -->
