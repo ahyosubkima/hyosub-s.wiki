@@ -277,5 +277,91 @@ for ( let i = 2; i <= 9; i++) {
 html 객체에 onXXXX를 입력하면 'js문법을 사용하겠습니다' 라는 의미.
 
 
+예시   
+html 인풋값으로 콘솔에 출력하는 두가지방법
 
+```html
+<form name="myForm" onsubmit="return print99dan2()" >
+        <input name="i1">
+        <button>단 출력</button>
+        
+    </form>
+    <input id="i2">
+    <button onclick="print99dan3()">단 출력</button>
 
+```
+
+js내용
+
+```js
+function print99dan2(){
+    let myInput = document.myForm.i1; // html도큐먼트의 name이 myForm에있는 name이 i1을 가져옴
+    let myValue = myInput.value; // myinput의 값을 가져옴
+    //alert(myValue); 
+
+    for (let index = 1; index <= 9; index++) {
+        console.log(`${myValue}*${index}=${myValue*index}`)
+        
+    }
+
+    myInput.value=""
+    myInput.focus()
+
+    return false;
+}
+function print99dan3(){
+    let myInput = document.getElementById('i2'); //id로 값을 가져옴
+    let myValue = myInput.value;
+    alert(myValue); //myValue 값표시
+
+    for (let index = 1; index <= 9; index++) {
+        console.log(`${myValue}*${index}=${myValue*index}`)
+        
+    }
+
+    myInput.value="" // 인풋창 공백만들기
+    myInput.focus() // 인풋창에 커서두기
+
+}
+```
+
+onXXX를 통한 style변경
+
+```html
+ <button id="b1" style="
+    background-color: black;
+    color: white;
+    width: 200px;
+    height: 70px;
+    font-size: 25pt;
+    font-weight: 900;
+    
+    " onclick="
+    document.getElementById('b1').style.backgroundColor='orange';
+    document.getElementById('b1').style.color='blue';
+    document.getElementById('b1').style.width='220px';
+    document.getElementById('b1').style.height='75px';
+    document.getElementById('b1').style.fontSize='27pt';
+    ">버튼1</button>
+<!-- onXXX로 js문법을사용, style.기능으로 css의 변경이가능 -->
+```
+this. 을 이용하여 id를 일일히 지정하지않고 해당 DOM객체에만 적용되게 지정할 수 있다.
+```html
+<button style="
+    background-color: black;
+    color: white;
+    width: 200px;
+    height: 70px;
+    font-size: 25pt;
+    font-weight: 900;
+    
+    " onclick="
+    this.style.backgroundColor='orange';
+    this.style.color='blue';
+    this.style.width='220px';
+    this.style.height='75px';
+    this.style.fontSize='27pt';
+    ">버튼50</button>
+```
+
+```
