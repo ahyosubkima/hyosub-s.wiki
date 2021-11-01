@@ -23,11 +23,7 @@
 
 
 ## 라이브러리 연동 후 연결방법
-
-
-
-
-````
+```
 `빈 껍데기`
 `Connection`
 `Statement`
@@ -49,3 +45,86 @@
 
 `4. 결과를 얻기`
 `ResultSet rs = st.executeQuery(sql);`
+```
+
+# 연결예시
+
+```java
+
+	// 1. 드라이버를 로드
+	
+//	Class.forName("oracle.jdbc.driver.OracleDriver"); 일정버전이후로 sql 메이커에 맞추어 자동 로드 되므로 생략가능. 로드가 필요해질 때 있음.
+
+	// 2. 연결 객체 얻기
+	
+	String url = "jdbc:oracle:thin:@localhost:1521:xe";// 데이터익스플로러에서 주소확인
+	Connection con = DriverManager.getConnection(url, "C##hs", "hs");
+	System.out.println("연결성공"); //
+	
+	//3. 실행도구 생성
+	Statement st = con.createStatement();
+	
+	// 4. 결과를 얻기
+	String sql ="select * from db_test";
+	ResultSet rs =  st.executeQuery(sql);
+	
+	if (rs.next()) {
+	String name = rs.getString("d_name");
+	System.out.println(name);
+	int age = rs.getInt("d_age");
+	System.out.println(age);
+	//rs.next()로 최상단에서 커서를 한칸내려오고 1행의 stirng과 int값을 가져온다.
+	}
+	
+     //사용 후 반드시 역순으로 닫아주어야한다.
+
+	rs.close();
+	st.close();
+	con.close();
+```
+조회시에는 executeQuery, 그 외에는 executeUpdate로 실행시킨다.
+
+# preparedStatement
+
+Statement sql문 입력시 '<-로 인하여 변수입력이 번거로움.
+preparedStatement로 변수자리에 ?입력후 set으로 해당위치에 값을 주는 것으로 훨씬편하게 입력가능.
+
+```java
+// 과자 테이블에 과자 하나 넣기
+
+		java.util.Scanner k = new java.util.Scanner(System.in);
+
+		String url = "jdbc:oracle:thin:@localhost:1521:xe";
+		Connection con = DriverManager.getConnection(url, "C##hs", "hs");
+		System.out.println("연결성공");
+
+		System.out.println("이름 : ");
+		String name = k.next();
+		System.out.println("메이커 : ");
+		String maker = k.next();
+		System.out.println("무게 : ");
+		double weight = k.nextDouble();
+		System.out.println("가격 : ");
+		int price = k.nextInt();
+
+		String sql = "insert into snack values (db_test_seq.nextval, ?, ?, ?, ?,sysdate)";
+		PreparedStatement pstmt = con.prepareStatement(sql);
+
+		pstmt.setString(1, name);
+		pstmt.setString(2, maker);
+		pstmt.setDouble(3, weight);
+		pstmt.setInt(4, price);
+
+		System.out.println(sql);
+		if (pstmt.executeUpdate() == 1) {
+			System.out.println("등록성공");
+
+		} else {
+			System.out.println("등록실패");
+		}
+
+		pstmt.close();
+		con.close();
+```
+
+
