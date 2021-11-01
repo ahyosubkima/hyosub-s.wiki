@@ -86,3 +86,90 @@ ResultSet rs =  pstmt.executeQuery();
 		pstmt.close();
 		con.close();
 ```
+
+# Bmi측정 값 DB에 저장하기
+
+```java
+	Scanner k = new Scanner(System.in);
+		
+		
+	
+	
+	// 연결부 
+	String url ="jdbc:oracle:thin:@localhost:1521:xe";
+	String sql = "insert into bmi_test values(bmi_test_seq.nextval, ?,?,?,?,?)";
+	
+	Connection con = DriverManager.getConnection(url, "C##hs", "hs");
+	System.out.println("연결성공");
+	
+	PreparedStatement pstmt = con.prepareStatement(sql);
+	// 1.1 필요한게 뭐
+	// 이름, 키, 체중
+	System.out.println("이름 :");
+	String name = k.next();
+	System.out.println("키 : ");
+	double tall = k.nextDouble();
+	System.out.println("키 단위 1.cm 2.m");
+	int unit= k.nextInt();
+	System.out.println("체중(kg) : ");
+	int weight = k.nextInt();
+	double bmi = 0;
+	
+	//2. 계산식
+	if (unit==1) {
+		bmi = weight/((tall/100)*(tall/100));
+	}else if (unit==2) {
+		bmi = weight/(tall*tall);
+	} 
+	String grade = "저체중";
+	//System.out.println(bmi);
+	//3. 판정
+	
+	System.out.print("계산중.");
+	Thread.sleep(300);
+	System.out.print(".");
+	Thread.sleep(300);
+	System.out.print(".");
+	Thread.sleep(300);
+	System.out.print(".");
+	Thread.sleep(300);
+	System.out.print(".\n");
+	
+	if (bmi>=30) {
+		grade = "비만";
+	}
+	else if (bmi>=25) {
+		grade = "과체중";
+	}
+	else if (bmi>=20) {
+		grade = "정상";
+	}
+	else {
+		grade = "저체중";
+	}	
+	
+	System.out.printf("BMI : %.2f\n",bmi);
+	
+	// bmi 소수점 두자리로 끊어서 넣기 위한 작업
+	String bmi2 = String.format("%.2f", bmi);
+	double bmi3 = Double.parseDouble(bmi2);
+	
+	System.out.println(name+"님 "+"당신은,"+grade+"입니다");
+	
+	pstmt.setString(1, name);
+	pstmt.setInt(2, weight);
+	pstmt.setDouble(3, tall);
+	pstmt.setDouble(4, bmi3);
+	pstmt.setString(5, grade);
+	
+	int row = pstmt.executeUpdate();
+	
+	if (row ==1) {
+		System.out.println("등록성공");
+	}
+	
+	
+	pstmt.close();
+	con.close();
+
+```		
