@@ -37,4 +37,87 @@ grant connect, resource, dba to c##hs;
 sqlplus c##hs/hs@localhost:1521/xe // 로 접속이 되면 성공.
 
 
+# Oracle SQL 명령어
+
+```
+create table 테이블명(); // 테이블생성
+   
+insert into PRODUCT values ('볼펜',1000); // 데이터 삽입
+   
+select*from PRODUCT // 조회   
+
+drop table person cascade constraint purge; // 테이블 삭제   
+
+// oracle은 대/소문자 구분없이 다 대문자.   
+
+//열 =field, 속성, column   
+
+//행 = row 1행이 데이터 1개, record라고 함.   
+
+```
+```
+
+
+//테이블 생성시 옵션 설정
+
+자료형 
+
+글자 (String)
+	글자수 자리에
+	- 3 => 3bytes 크기로저장
+	한글: 1글자 3byte
+	영어: 1글자 1byte
+	- 3 char => 3글자
+
+
+	char(글자수) - 불변
+	char(3 char) => 무조건 3글자
+
+
+
+	varchar2(글자수) - 가변
+	varchar2(10 char) => 실제 글자수만큼만
+	3글자만 저장하면 남는 공간은 반환
+
+-----------------------------------------------
+
+숫자
+
+	number(자리수)
+	number(3) :최대3자리 정수
+
+	number(자리수, 자리수)
+	number(5,2) : 전체가 5자리 소수점 이하 2자리
+		123.12
+
+-----------------------------------------------
+날짜
+	date
+	sysdate 
+```
+
+# 생성예시
+
+```
+1)테이블 생성
+
+	product - 이름, 가격
+create table product(
+	p_name varchar2(30 char),
+	p_price number(7)
+);
+
+2) 값 넣기 C rud
+insert into product values('pen',1000);
+
+3)조회 c R ud
+
+select * from product;
+```
+
+
+
+
+
+
 
