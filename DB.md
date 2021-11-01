@@ -113,8 +113,147 @@ insert into product values('pen',1000);
 3)조회 c R ud
 
 select * from product;
+
+4) 데이터 수정 cr Update d
+
+update student2 set s_en =100 where s_no=10;
+       테이블명     column명         위치
+
+5) 데이터삭제 cru Delete
+
+delete student2 where s_no = '5';
+        테이블명      위치
+
 ```
 
+## not null , primary key 옵션
+
+테이블 생성시 null 값을 두면 추후 계산 등 데이터 이용에 애로사항이 있으므로 기본적으로 not null을 넣는 것을 추천.
+
+-- not null : 사실상 기본, 필수
+
+-- primary key : not null + 중복 불허
+
+-- 그 테이블을 대표하는 값 => 테이블 하나에는 pk 하나 있는게 좋음
+
+예시
+```
+create table Student2(
+	s_no number(2) primary key,
+	s_name varchar2(50 char) not null,
+	s_age number(3) not null,
+	s_ko number(3) not null,
+	s_en number(3) not null,
+	s_ma number(3) not null
+);
+```
+
+### 날짜데이터입력
+
+```
+--	sysdate: 현재시간날짜(java의 date)
+//에시
+insert into snack values(1,'양파링','농심',60,1000, sysdate);
+
+-- 특정시간날짜 :
+-- to_date('값','패턴');
+--               YYYY MM DD HH : MI : SS
+
+//예시
+insert into snack values(3,'꼬칼콘','롯데', 70.5 ,1300, to_date('2021-12-01','YYYY-MM-DD') );
+```
+
+### sequence 사용
+```
+
+create sequence snack_seq;
+insert into snack values(snack_seq.nextval,'양파링','농심',60,1000, sysdate);
+
+//시퀀스명.nextval 로 숫자를 자동으로 올려서 입력가능.
+
+```
+
+# SELECT의 활용
+
+원하는 colunm만 조회가능
+```select s_name,s_price,s_weight from snack;```
+
+as로 필드명 변경가능
+```select s_name,s_maker as jejosa,s_price,s_exp from snack;```
+
+round로 반올림가능
+```select s_name,s_maker,s_price,round(s_price/s_weight) as s_g from snack;```
+
+오라클 통계함수 사용 가능 ex) max, min, sum ,avg ,count...
+
+```
+-- 제일 싼과자
+select min(s_price) from snack;
+
+--유통기한이 제일 오래 남은 과자
+select max(s_exp) from snack;
+
+-- 과자가 총 몇개 ? count 레코드(행) 세는 특성상 뭘써도 같음
+select count(s_num) from snack;
+select count(s_name) from snack;
+select count(*) from snack;
+
+```
+
+조건 추가하여 조회
+```
+select s_name,s_price,s_maker from snack where s_name = '고래밥';
+
+--농심 과자의 이름과 가격
+select s_name,s_price from snack where s_maker = '농심';
+
+--농심 과자의 평균가격
+
+select avg(s_price) from snack where s_maker='농심';
+
+-- 먹으면 안되는 과자의 이름, 가격
+select s_name, s_price from snack where s_exp < sysdate
+```
+
+글자 포함하여 검색하기
+
+```
+--'%ㅋ' : ㅋ로 끝나는거
+--'ㅋ%' : ㅋ로 시작하는거
+--'%ㅋ%' : ㅋ 포함하는거
+
+--깡으로 끝나는 시리즈 과자의 이름, 가격
+
+select s_name, s_price from snack where s_name like '%깡';
+
+-- 쉐이크(딸기), 쉐이크(바닐라), 초코쉐이크, 민트쉐이크
+select * from snack where s_name like '%쉐이크%'
+
+```
+
+## subQuery
+쿼리 이중 사용
+
+
+```
+-- 제일 비싼과자(이름,제조사,가격)
+select s_name,s_maker,s_price from snack where s_price= (select max(s_price) from snack);
+
+
+-- 평균가 보다 비싼 과자 이름,가격
+
+select s_name, s_price from snack where s_price > (select avg(s_price)from snack);
+
+--제일 무거운 과자 이름, 가격
+
+select s_name, s_price from snack where s_weight = (select max(s_weight)from snack);
+
+
+
+-- 농심과자의 평균가보다 비싼 과자의 정보 전체
+
+select * from snack where s_price > (select avg(s_price) from snack where s_maker = '농심');
+```
 
 
 
