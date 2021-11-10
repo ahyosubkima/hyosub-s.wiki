@@ -196,6 +196,118 @@ public class Calc extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 	}
+```
+
+***
+
+# servlet 파일 업로드
+
+form 태그를 통해 입력한 데이터를 실어 보내야한다.
+
+글자의 경우 톰캣이 알아서 인코딩 디코딩을 하기 때문에 디폴트 설정으로도 문제는 없으나,
+
+파일 업로드는 기존 톰캣방식으로는 파일 처리가 안되기 때문에 다른방식이 필요.
+
+(비닐봉지포장 -> 박스포장으로 변경한다고 생각하면 됨)
+
+http://www.servlets.com 에서  jar 파일을 받아 webapp-web-inf-lib폴더에 넣어서 사용.
+
+해당jar파일을 라이브러리에 추가하므로써 파일전송이 가능해진다.
+
+파일을 업로드 하는 경우 html에서 신경 쓸 것은 단 2개.
+
+1. post (파일은 get 방식으로 보낼 수 없다. 주소(url)에 실어 보낼수 없으므로)
+
+2. enctype을 multipart/form-data 로 지정
+
+html 예시
+
+```html
+<form action="FileUpload" enctype="multipart/form-data" method="post">
+
+	이름<input name="n"> <p>
+	사진<input name="f" type="file"> <p>
+	기타<input name="e" type="file"> <p>
+	<button>확인</button>
+
+</form>
+```
+
+servelet(java) 예시
+
+당연히 포스트 메소드에 작성.
+
+1.제출된 파일을 저장할 폴더경로를 작성해줘야한다.(서버경로)
+
+2. 멀티파트 리퀘스트 객체 생성과 파라미터 작성을 해준다.
+
+3. img src , a태그 작성시 주소에 신경쓸 것
+
+```java
+
+public class FileUpload extends HttpServlet {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+	
+	//1. 사용자가 보내준 파일을 저장할 폴더경로(절대경로 써야함)
+									//개발자 컴퓨터 말고 서버상의 경로
+		
+		String path = request.getSession().getServletContext().getRealPath("img");
+		System.out.println(path);
+		
+		// 파일업로드->cos.jar
+		MultipartRequest mr = new MultipartRequest(request, path,
+				30 * 1024 * 1024, //30mb //파일최대허용용량지정(넘으면 예외) 단위는 바이트
+				"utf-8", //request.charcter enconding 대체
+				new DefaultFileRenamePolicy()); // 서버 나만 쓰는게 아닌데, 파일명 중복되면 어쩔껀지
+												// a.jpg, a1.jpg, a2.jpg....
+		
+		String name = mr.getParameter("n");
+		System.out.println(name);
+							
+		
+		//파일 읽을때
+		// 중복 안되게 처리한 것 떄문에 올릴때의 파일 이름이 중요한게 아님
+		// 서버상에 실제로 올라간 파일명이 중요
+		String file =  mr.getFilesystemName("f");
+		System.out.println(file);
+		String etc = mr.getFilesystemName("e");
+		System.out.println(etc);
+	
+		
+
+		response.setCharacterEncoding("utf-8");
+		PrintWriter out = response.getWriter();
+		
+		out.print("<html>");
+		out.print("<head>");
+		out.print("<meta charset=\"utf-8\">");
+		out.print("</head>");
+		out.print("<body>");
+		
+		out.print("<h1>"+name+"</h1>");
+		out.printf("<img src='img/%s' width=200px>",file);
+		out.printf("<a href='img/%s'>사진보기</a>",file);
+		out.printf("<a href='img/%s'>다운로드</a>",etc);
+		
+		
+		
+		out.print("</body>");
+		out.print("</html>");
+	
+	
+	
+	}
+
+}
+
+
+```
+
 
 
 
