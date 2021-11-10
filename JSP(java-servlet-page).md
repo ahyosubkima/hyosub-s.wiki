@@ -25,6 +25,8 @@ html에 적용 되는 변수만 넣어 가독성을 높일 수 있도록 해야�
 
 3. java 변수때문에 link 태그위치이상 에러.(실행에는 문제없음)
 
+4. checkbox이외에는 중복선택이 기본적으로는 불가하기 때문에 배열로 굳이 받을 필요가 없다.
+
 ```jsp
 <body>
 <% double inputValue = Double.parseDouble(request.getParameter("inputvalue")); %>>
