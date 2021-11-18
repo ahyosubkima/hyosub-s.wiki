@@ -34,6 +34,7 @@ function isEmpty(input){
 			return true;
 		
 		// return !input.value;  값이 없다. 값이 있으면 true 없으면 false로 간주
+                
 	}
 	
 }
@@ -156,7 +157,15 @@ function call(){
 
 ```
 
+# html자체 제한
 
+input 태그안에 placeholder를 이용하여 사용자에게 양식을 알려 줄 수 있다.
+
+input 태그안에required를 이용하여 사용자에게 필수입력사항을 알려 줄 수 있다.
+
+input 태그안에 maxlength를 이용하여 글자길이를 제한할 수 있다.
+
+input 태그안에 type="number"를 이용하여 숫지만 입력하게 할 수 있다.
 
 
 
