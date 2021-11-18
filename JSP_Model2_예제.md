@@ -79,11 +79,11 @@ public class HC extends HttpServlet {
 	}
 ```
 
-모델부분
+5.모델부분
 
-모델 부분에서 index의 파라미터 값을 받고 계산,
+6.모델 부분에서 index의 파라미터 값을 받고 계산,
 
-남은 돈을 계산하여 set attribute를 이용 객체로 output.jsp로 날려보낸다.
+7.남은 돈을 계산하여 set attribute를 이용 객체로 output.jsp로 날려보낸다.
 
 
 ```java
@@ -127,7 +127,7 @@ public class M {
 
 ```
 
-값을 담을 객체를 만들기 위해 속성, 생성자 ,getter setter를 다른 클래스 파일에 만든다.
+8.값을 담을 객체를 만들기 위해 속성, 생성자 ,getter setter를 다른 클래스 파일에 만든다.
 
 ```java
 package com.hs.hc;
@@ -178,12 +178,12 @@ public class Remain {
 }
 ```
 
-모델에서 객체를 만든 후 setAttribute로 포장.
+9.모델에서 객체를 만든 후 setAttribute로 포장.
 
-만든 객체를 활용하기 위해서 output.jsp에서 받는다.
+10.만든 객체를 활용하기 위해서 output.jsp에서 받는다.
 Remain 클래스의 객체를 object로 실어 보냈기때문에 다시 Remain으로 받아주면 사용할 수 있다.
 
-output 페이지
+11.output 페이지
 
 ```html
 
