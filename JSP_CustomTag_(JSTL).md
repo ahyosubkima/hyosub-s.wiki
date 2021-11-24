@@ -27,7 +27,7 @@ JSP Standard Tag Library.
 
 ## 활용
 
-JSTL컨트롤러
+### JSTL컨트롤러
 
 
 페이지 요청 시 패러미터 값이 없으면 input.jsp, 있으면 output.jsp로 유도
@@ -53,9 +53,9 @@ public class JSTLC extends HttpServlet {
 
 ```
 
-output.jsp 에서 EL 및 JSTL Core활용
+### output.jsp 에서 EL 및 JSTL Core활용
 
-if문
+**if문**
 
  <c:if test"조건식"> </c:if> 로 작성.
 
@@ -66,7 +66,7 @@ if문
 		<h1>안녕하세요</h1>
 	</c:if>
 ```
-if, else if, else 문
+**if, else if, else 문**
 
 <c:choose> 안에서 <c:when test="조건문"> 으로 설정 else는 <c:otherwise>
 
@@ -84,7 +84,7 @@ if, else if, else 문
 	</c:choose>
 ```
 
-반복(for)
+**반복(for)**
 
 <c:forEach var="사용할 변수명" begin="시작index번호(default=0)" end="종료index번호(defalut= items크기 -1" step="증감수">
 
@@ -98,7 +98,7 @@ if, else if, else 문
 age= 22일 때, 1 4 7 10 13 16 19 22 가 출력된다.
 ```
 
-배열[]
+**배열[]**
 
 ```
 <c:forEach var="c" items="${ar }">
@@ -109,7 +109,7 @@ ar[] = {1,3,5,7,9} 일때 1,3,5,7,9 출력
 default index 0~4까지 반복.
 ```
 
-가변배열 ArrayList
+**가변배열 ArrayList**
 
 ```jsp
 <c:forEach var="m" items="${menus }">
