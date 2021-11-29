@@ -121,9 +121,12 @@ ${m}만 입력할 경우, 객체참조주소가 나온다. .객체속성값으�
 
 ```
 
-## JSTL_포매팅
+## JSTL_포매팅 (formatNumber, formatDate)
+
 
 숫자를 특정양식에 맞추어 출력하기
+
+### formatNumber
 
 <fmt:formatNumber value="값(변수)" type="currnecy ,percent..." </fmt:formatNumber>
 
@@ -134,18 +137,54 @@ ${a}= 123456789
 ${b}=0.4566
 ${c}= 123123.456456
 
-<fmt:formatNumber value="${a }" type="currency"></fmt:formatNumber>
+<fmt:formatNumber value="${a }" type="currency"></fmt:formatNumber>  통화표시
 <hr>
-<fmt:formatNumber value="${a }" type="currency" currencySymbol="$"></fmt:formatNumber>
+<fmt:formatNumber value="${a }" type="currency" currencySymbol="$"></fmt:formatNumber> 통화단위지정
 <hr>
-<fmt:formatNumber value="${b }" type="percent"></fmt:formatNumber>
+<fmt:formatNumber value="${b }" type="percent"></fmt:formatNumber> 1 =100% 기준
 <hr>
-<fmt:formatNumber value="${b }" type="percent" pattern="0.000"></fmt:formatNumber>
+<fmt:formatNumber value="${b }" type="percent" pattern="0.000"></fmt:formatNumber> 소수 세째자리까지 표시
 <hr>
-<fmt:formatNumber value="${c }" type="percent" pattern="#,###.00"></fmt:formatNumber>
+<fmt:formatNumber value="${c }" type="percent" pattern="#,###.00"></fmt:formatNumber> 3자리로 끊어서 표시
 <hr>
 
 ```
 출력화면
+
+![image](https://user-images.githubusercontent.com/90039038/143844232-e0bb0f42-fb28-4a31-84e1-81fa3069e627.png)
+
+### #,0 차이
+
+##은 숫자가 없으면 표시안함 00은 빈자리도 00으로 표시해줌.
+
+
+### formatDate
+
+날짜 정보를 가진 객체(Date)를 특정 형식으로 변환하여 출력
+
+<fmt:formatDate value="값(변수)" type="date,time,both..." dateStyle="long"></fmt:formatDate
+
+예시
+```jsp
+<fmt:formatDate value="${d }" type="date" dateStyle="long"></fmt:formatDate>
+<hr>
+<fmt:formatDate value="${d }" type="date" dateStyle="short"></fmt:formatDate>
+<hr>
+<fmt:formatDate value="${d }" type="time" timeStyle="long"></fmt:formatDate>
+<hr>
+<fmt:formatDate value="${d }" type="time" timeStyle="short"></fmt:formatDate>
+<hr>
+<fmt:formatDate value="${d }" type="both" dateStyle="long" timeStyle="long"></fmt:formatDate>
+<hr>
+<fmt:formatDate value="${d }" type="both" dateStyle="short" timeStyle="short"></fmt:formatDate>
+<hr>
+<fmt:formatDate value="${d }" pattern="yyyy.MM.dd / hh:mm"></fmt:formatDate>
+<hr>
+```
+
+출력화면
+
+
+
 
 
