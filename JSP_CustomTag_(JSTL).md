@@ -120,3 +120,32 @@ ${m.price}
 ${m}만 입력할 경우, 객체참조주소가 나온다. .객체속성값으로 값을 가져온다.
 
 ```
+
+## JSTL_포매팅
+
+숫자를 특정양식에 맞추어 출력하기
+
+<fmt:formatNumber value="값(변수)" type="currnecy ,percent..." </fmt:formatNumber>
+
+
+예시
+```jsp
+${a}= 123456789
+${b}=0.4566
+${c}= 123123.456456
+
+<fmt:formatNumber value="${a }" type="currency"></fmt:formatNumber>
+<hr>
+<fmt:formatNumber value="${a }" type="currency" currencySymbol="$"></fmt:formatNumber>
+<hr>
+<fmt:formatNumber value="${b }" type="percent"></fmt:formatNumber>
+<hr>
+<fmt:formatNumber value="${b }" type="percent" pattern="0.000"></fmt:formatNumber>
+<hr>
+<fmt:formatNumber value="${c }" type="percent" pattern="#,###.00"></fmt:formatNumber>
+<hr>
+
+```
+출력화면
+
+
