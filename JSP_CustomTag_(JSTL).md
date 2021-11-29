@@ -166,24 +166,30 @@ ${c}= 123123.456456
 
 예시
 ```jsp
-<fmt:formatDate value="${d }" type="date" dateStyle="long"></fmt:formatDate>
+${d}=현재날짜데이터
+
+<fmt:formatDate value="${d }" type="date" dateStyle="long"></fmt:formatDate> xxxx년 xx월 xx일
 <hr>
-<fmt:formatDate value="${d }" type="date" dateStyle="short"></fmt:formatDate>
+<fmt:formatDate value="${d }" type="date" dateStyle="short"></fmt:formatDate> yy.MM.dd
 <hr>
-<fmt:formatDate value="${d }" type="time" timeStyle="long"></fmt:formatDate>
+<fmt:formatDate value="${d }" type="time" timeStyle="long"></fmt:formatDate> 오전오후 시,분.초
 <hr>
-<fmt:formatDate value="${d }" type="time" timeStyle="short"></fmt:formatDate>
+<fmt:formatDate value="${d }" type="time" timeStyle="short"></fmt:formatDate> 오전오후 x:xx
 <hr>
 <fmt:formatDate value="${d }" type="both" dateStyle="long" timeStyle="long"></fmt:formatDate>
+시간날짜 둘다 길게
 <hr>
 <fmt:formatDate value="${d }" type="both" dateStyle="short" timeStyle="short"></fmt:formatDate>
+시간날짜 둘다 짧게
 <hr>
 <fmt:formatDate value="${d }" pattern="yyyy.MM.dd / hh:mm"></fmt:formatDate>
+출력형식 지정가능
 <hr>
 ```
 
 출력화면
 
+![image](https://user-images.githubusercontent.com/90039038/143846107-0e54d407-9c92-4ee3-9252-d3d851ff4a36.png)
 
 
 
