@@ -47,33 +47,33 @@ public static void main(String[] args) {
 
 # Mybatis
 
-유지보수를 편하게 하기 위해서 외부파일을 어떤형식을 쓸 지 약속되어있다.
+- 유지보수를 편하게 하기 위해서 외부파일을 어떤형식을 쓸 지 약속 되어있다.
 
 XML : 각종 설정파일에서 사용
 JSON : 네트워크 상에서 데이터를 주고 받을 때 사용.
 
-JDBC로 자바와 오라클DB를 연결할 때 작성한 내용들 (uri,아이디,비밀번호) + SQL문 내용 (CRUD)
+- JDBC로 자바와 오라클DB를 연결할 때 작성한 내용들 (uri,아이디,비밀번호) + SQL문 내용 (CRUD)
 
-바뀔수 있는 내용들을 xml로 빼서 사용.
+- 바뀔수 있는 내용들을 xml로 빼서 사용.
 
 ## Mybatis 설정하기
 
 **1. mybatis.jar파일이 필요하다**
 
 
-jar파일을 maven으로 관리하기위해서 프로젝트를 메이븐 프로젝트로 변경한다.
+- jar파일을 maven으로 관리하기위해서 프로젝트를 메이븐 프로젝트로 변경한다.
 
 
-pom.xml 파일이 생기면  </build> 아래 <dependency> 를 만들고 그 사이에 mybatis를 추가한다.
+- pom.xml 파일이 생기면  </build> 아래 <dependency> 를 만들고 그 사이에 mybatis를 추가한다.
 
 (mvnrepository에서 다운로드)
 
-maven으로 관리하면 한 폴더에 알아서 모아주고 관리가 쉬워진다.
+- maven으로 관리하면 한 폴더에 알아서 모아주고 관리가 쉬워진다.
 
 
 **2.Connection.java 에서 세팅**
 
-필요내용 import , config.xml 경로 확인할 것.
+- 필요내용 import , config.xml 경로 확인할 것.
 
 ```java
 public class Connection {
@@ -108,11 +108,11 @@ public class Connection {
 
 **3. config.xml 에서 세팅**
 
-파일내용은 mybatis- 시작하기에서 확인 가능.
+- 파일내용은 mybatis- 시작하기에서 확인 가능.
 
-property 부분을 기본값에서 변경해준다.
+- property 부분을 기본값에서 변경해준다.
 
-mapper 부분 주소도 확인필요.
+- mapper 부분 주소도 확인필요.
 
 ```xml
 
@@ -141,7 +141,7 @@ mapper 부분 주소도 확인필요.
 
 **4. Mapper.xml 에서 세팅**
 
-파일내용은 mybatis- 시작하기 - 매핑된 sql구문살펴보기에서 확인가능
+- 파일내용은 mybatis- 시작하기 - 매핑된 sql구문살펴보기에서 확인가능
 
 - 전자정부 프레임워크에서는 mybatis.xml 만드는 것이 가능하나 그렇지 않은경우 홈페이지에서 직접내용문을 복사해와야한다.
 
