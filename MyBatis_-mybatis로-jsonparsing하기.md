@@ -9,28 +9,31 @@ JSON파싱이란?
 ## parsing 전 궁금한사항
 
 
+
+### urlconnection 을 쓰고 httpsurlconnection 로 캐스팅하는 이유
+
 https://blueyikim.tistory.com/2199
--- urlconnection 을 쓰고 httpsurlconnection 로 캐스팅하는 이유
 
 HttpsURLConnection은 추상클래스 이기때문에 객체 생성이 불가.
 
 
 
-https://st-lab.tistory.com/41
---inputstream inputstreamreader 에 대한내용
 
+### inputstream inputstreamreader 에 대한내용
+
+https://st-lab.tistory.com/41
 
 간단히 말하면 inputstream은 데이터흐름을 연결해주는 빨대.
 
-
 1Byte단위로 나뉘어 흐르게 된다. 상세는 링크참조.
-
 
 inputreader는 inputstream의 데이터를 문자로 변환하는 중개역할.
 
 
+
+### Bigdecimal 에 대한 설명
+
 https://jsonobject.tistory.com/466
--- Bigdecimal 에 대한 설명
 
 간단히 정리하면 double은 수를 저장할때 이진수의 근사치를 저장하기때문에 다시 십진수로 변환시 문제발생.
 
