@@ -146,4 +146,4 @@ public static void regProduct(HttpServletRequest request) {
 
 ```
 
-등록 외에는 특이점 없음.
+등록 Mybatis CRUD 참고
