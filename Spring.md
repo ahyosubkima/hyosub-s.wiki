@@ -105,3 +105,209 @@ src/main/resources
 ```
 
 xml파일의 class 부분만 다른내용으로 바꿔주면 메인의 코드는 한글자도 바꾸지않고 객체변경이 가능하다.( 유지/보수 편리)
+
+## 스프링 연습2
+
+bean.xml 사용하기
+
+### 강아지만들기
+
+```java
+
+// 강아지
+	
+			//이름
+			//나이
+			// 정보출력
+	
+	//beans.xml에 만들어놓은 id가 d인 객체를 불러오기
+	//최초로 부를때 생성됨
+	Dog d = dlbf.getBean("d",Dog.class);
+	Dog d2 = dlbf.getBean("d",Dog.class);
+	
+	System.out.println(d);
+	System.out.println(d2); //d와 같은주소출력
+	d.info();
+```
+
+comment에 써둔 것 처럼 java에서 요청이 있을 때 객체가 생성된다.
+
+
+요미, 초코 객체 생성.
+
+```java
+
+	Dog d4 = dlbf.getBean("d3",Dog.class);
+	d4.info();
+	System.out.println("-----------");
+	Dog d5 = dlbf.getBean("d4",Dog.class);
+	d5.info();
+```
+
+bean에서 constructor 사용 시 패러미터 순서를 지켜 작성해야한다.
+property는 setter에 해당되므로 순서상관없음.
+
+```xml
+<bean id="d3" class="com.hs.springdi.Dog"> <!-- 생성자는 순서지켜야함 -->
+<constructor-arg value="초코"/>
+<constructor-arg value="1"/>
+</bean>
+<bean id="d4" class="com.hs.springdi.Dog"> <!-- 세터는 순서상관없음 -->
+<property name="age" value="1"></property>
+<property name="name" value="요미"></property> 
+</bean>
+```
+
+
+### 커피만들기
+
+coffee클래스
+
+list와 hashmap 속성을 가질 때 xml의 설정방법을 확인하자.
+
+```java
+public class Coffee {
+
+	
+	private ArrayList<String> jaeryo; //재료들 원두,물...
+										//마끼아또 원두, 우유, 시럽
+	
+	private HashMap<String, Double> info;	//영양정보(탄, 단, 지)
+	
+	public Coffee() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public Coffee(ArrayList<String> jaeryo, HashMap<String, Double> info) {
+		super();
+		this.jaeryo = jaeryo;
+		this.info = info;
+	}
+
+	public ArrayList<String> getJaeryo() {
+		return jaeryo;
+	}
+
+	public void setJaeryo(ArrayList<String> jaeryo) {
+		this.jaeryo = jaeryo;
+	}
+
+	public HashMap<String, Double> getInfo() {
+		return info;
+	}
+
+	public void setInfo(HashMap<String, Double> info) {
+		this.info = info;
+	}
+	
+	public void printInfo() {
+		for (String s : jaeryo) {
+			
+			System.out.println(s);
+		}
+		System.out.println("-----");
+		
+		System.out.println(info.get("탄"));
+		System.out.println(info.get("단"));
+		System.out.println(info.get("지"));
+		
+	}
+}
+```
+
+beans
+
+list는 생성자 안에 list 태그 -> value태그 사이에 값입력.
+
+hashmap은 생성자태그 안에 맵태그 -(키,값 타입설정 필수) -> enrty에 키, 밸류값을 입력한다,
+
+```xml
+
+<bean id="c" class="com.hs.springdi.Coffee">
+<constructor-arg>
+<list>
+<value>원두</value>
+<value>우유</value>
+<value>바닐라시럽</value>
+</list>
+</constructor-arg>
+
+<constructor-arg>
+<map key-type="java.lang.String" value-type="java.lang.Double">
+	<entry key="탄" value="10"></entry>
+	<entry key="단" value="20"></entry>
+	<entry key="지" value="30"></entry>
+</map>
+</constructor-arg>
+</bean>
+
+```
+
+### 고양이만들기
+
+그런데 이제 고양이 주인 정보를 가진..
+
+```java
+//고양이
+	
+	Cat cat = dlbf.getBean("cat", Cat.class);
+	
+	cat.info(); // 주인정보 출력
+```
+
+Cat 클래스
+
+```java
+
+package com.hs.springdi;
+
+public class Cat {
+
+	private Human master; // human 클래스 master 속성
+	
+	public Cat() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public Cat(Human master) {
+		super();
+		this.master = master;
+	}
+
+	public Human getMaster() {
+		return master;
+	}
+
+	public void setMaster(Human master) {
+		this.master = master;
+	}
+	
+	
+	public void info() {
+		master.info(); //human클래스 info실행
+	}
+	
+}
+```
+
+xml파일
+
+cat bean 생성자가 catMaster를 참조
+
+catMasterbean은 human 객체를 만든다.
+
+```xml
+<bean id="cat" class="com.hs.springdi.Cat">
+<constructor-arg ref="catMaster"></constructor-arg>
+</bean>
+
+<bean id="catMaster" class="com.hs.springdi.Human">
+<constructor-arg value="고양이주인 xx"/>
+<constructor-arg value="20"/>
+<constructor-arg value="170"/>
+<constructor-arg value="50"/>
+</bean>
+```
+
+
+
