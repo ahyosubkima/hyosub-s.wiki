@@ -72,7 +72,9 @@ xml 태그의 추가 사용을 위해서는 최상위 beans에 주소 추가가 
 
 Tumbler 클래스
 
-Autowired 어노테이션을 달아주면 xml에서 Human2로 만들어진 객체를 찾아 자동으로 이어준다.
+## Autowired 
+
+어노테이션을 달아주면 xml에서 Human2로 만들어진 객체를 찾아 자동으로 이어준다.
 
 
 
