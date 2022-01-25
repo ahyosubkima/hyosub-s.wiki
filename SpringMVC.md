@@ -70,6 +70,8 @@ public class HC {
 
 기존방법으로도 가져올 수 있긴하다.
 
+
+1) jsp떄 하던 req
 ```java
 
 //값 받기(방법이 여러개)
@@ -90,6 +92,7 @@ public class HC {
 
 ```
 
+2) Spring @RequestParam사용
 ```java
 	
 	//2) Spring
@@ -106,6 +109,9 @@ public class HC {
 	}
 
 ```
+
+
+3) 스프링 스타일 (객체형태) - 최종형태
 
 ```java
 	
