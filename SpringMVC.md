@@ -77,7 +77,7 @@ public class HC {
 	//1) jsp떄 하던 req
 	//		(형변환)
 	
-	/*@RequestMapping(value = "/calc.do", method = RequestMethod.GET)
+	@RequestMapping(value = "/calc.do", method = RequestMethod.GET)
 	public String aaa(HttpServletRequest req) {
 		
 		int a = Integer.parseInt(req.getParameter("a"));
@@ -86,10 +86,14 @@ public class HC {
 		System.out.println(b);
 		System.out.println(a*b);
 		return "input";
-	}*/
+	}
+
+```
+
+```java
 	
 	//2) Spring
-	/*@RequestMapping(value = "/calc.do", method = RequestMethod.GET)
+	@RequestMapping(value = "/calc.do", method = RequestMethod.GET)
 	public String bbb(@RequestParam(value="a")int aaa,@RequestParam(value="b")int bbb) {
 		
                  //자동으로 형태바꿔줌
@@ -99,7 +103,11 @@ public class HC {
 		System.out.println(bbb);
 		System.out.println(aaa*bbb);
 		return "input";
-	}*/
+	}
+
+```
+
+```java
 	
 	//3) 스프링 스타일 (객체형태) - 최종형태
 	@RequestMapping(value = "/calc.do", method = RequestMethod.GET)
