@@ -40,7 +40,7 @@
 
 // 라이브러리 간단 설명
 
-MyBatis와 mybatis-spring과의 연동을 위해 필요한 라이브러리 목록은 아래와 같다.
+* MyBatis와 mybatis-spring과의 연동을 위해 필요한 라이브러리 목록은 아래와 같다.
    
 
 
@@ -49,14 +49,14 @@ MyBatis와 mybatis-spring과의 연동을 위해 필요한 라이브러리 목�
 
 **Spring-tx(transaction)**
 
-🔍 위 두 개의 라이브러리는 스프링에서 데이터베이스 처리와 트랜잭션 처리를 담당한다. 
+* 🔍 위 두 개의 라이브러리는 스프링에서 데이터베이스 처리와 트랜잭션 처리를 담당한다. 
 
 (해당 라이블리들은 MyBatis와 무관해보이나, 추가하지 않은 경우에 에러를 발생시킬 수 있다.)
 
    
 
 
-Apache 재단의 Connection Pool 기능을 위한 라이브러리
+* Apache 재단의 Connection Pool 기능을 위한 라이브러리
 
    
 
@@ -67,14 +67,14 @@ Apache 재단의 Connection Pool 기능을 위한 라이브러리
 
    
 
-MyBatis와 스프링 연동을 위한 관련 라이브러리
+* MyBatis와 스프링 연동을 위한 관련 라이브러리
 
 **mybatis**
 
 **mybatis-spring**
 
 
-Spring-orm은 주석처리해도 구동가능한것 확인.
+* Spring-orm은 주석처리해도 구동가능한것 확인.
 
 이유는 mybatis는 orm이아닌 sqlmapper이기 떄문일 것으로 추정..?? 
 
@@ -171,21 +171,23 @@ https://gmlwjd9405.github.io/2018/12/25/difference-jdbc-jpa-mybatis.html --참�
 
 ## 4. db Spring + mybtis
 
-- 안에있는 servlet.xml 설정
+- 안에있는 servlet-context.xml 설정
 
 src/main/webapp/WEB-INF/spring/appServlet/servlet-context.xml 수정 (전체복사 붙여넣기)
 
-https://thiago6.tistory.com/70 --servlet-context.xml, root-context.xml, web.xml 차이점 알기
+
+
+* https://thiago6.tistory.com/70 --servlet-context.xml, root-context.xml, web.xml 차이점 알기
 
 위 블로그를 참고했을 때 root context에 해야될것 같지만 일단은 배운대로할 것.
 
-[]<-- 부분에 패키지명,파일명, db아이디 등 잘 바꿔서 넣기
+* []<-- 부분에 패키지명,파일명, db아이디 등 잘 바꿔서 넣기
 
-classpath : src/main/resources 에 만들기
+* classpath : src/main/resources 에 만들기
 
-mapper.xml과 인터페이스 이름 동일하게 할것! (인터페이스는 java파일이므로 첫글자 대문자인 것만 다르게)
+* mapper.xml과 인터페이스 이름 동일하게 할것! (인터페이스는 java파일이므로 첫글자 대문자인 것만 다르게)
 
-mapper.xml의 namespace에 인터페이스명 입력시 반드시 풀패키지 경로를 써줘야한다.
+* mapper.xml의 namespace에 인터페이스명 입력시 반드시 풀패키지 경로를 써줘야한다.
 
 ```xml
 
