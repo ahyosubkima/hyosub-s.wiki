@@ -140,5 +140,7 @@ public class Tumbler2 {
 }
 ```
 
+Spring은 어노테이션을 어떻게 사용하고 있을까?
+Spring에서 애플리케이션을 실행 시 @Service나, @Component가 붙은 클래스들을 스캔해서 IoC 컨테이너에 등록해주는 과정이 있습니다.
 
 
