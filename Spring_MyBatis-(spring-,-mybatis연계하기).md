@@ -1,0 +1,265 @@
+spring 기본세팅을  참조하여
+
+web.xml, pom.xml, servlet-context.xml, mapper, interface파일 세팅을 완료한다.
+
+## 전체메뉴조회하기
+
+1. view 생성
+
+view 에서 태그주소는 기능과 관련있는 이름으로 만든다.
+
+```jsp
+
+
+
+<h1><a href="menu.show"> 전체 메뉴 조회</a></h1>
+
+```
+
+2. 홈컨트롤러 설정
+
+2-1) 함수호출(비즈니스로직처리)를 위한 객체 필요.
+
+HomeController
+```java
+@Autowired  //autowired로 자동연결
+	private MDAO mDAO;
+```
+
+2-2) view에서 menu.show로 설정했으므로 @requestmapping에 동일한 name으로 value를 설정해준다.
+
+```java
+
+@RequestMapping(value = "/menu.show", method = RequestMethod.GET)
+	public String getAllMenu(HttpServletRequest req) {
+		//모델
+			//select
+		mDAO.getAllMenu(req);
+		
+		//그래서 가고싶은 최종목적지
+		return "select";
+	}
+```
+
+3. DAO
+
+@serivce 어노테이션을 통해 xml에 별도 Bean등록 필요없이 객체를 자동생성한다.
+
+* SQL 연결(connection con, preparedstatement~ , sql문 , close 등)을 하기 위해 Mybatis 사용필요.
+
+mybatis를 활용하기 위한 세션을얻기 위해 세션선언 후 자동연결.
+(sqlsession bean은 servlet-context 에 등록되어 있으므로 객체생성에 문제없음)
+
+
+```java
+@Service
+public class MDAO
+
+@Autowired
+	private SqlSession ss; // servlet-context의 bean객체 자동생성
+	
+	public void getAllMenu(HttpServletRequest req) {
+		// 전체조회
+		MyMapper mm = ss.getMapper(MyMapper.class); // 생성된 sqlsession객체를 인터페이스와 매핑한다.
+		List<Menu> menus = mm.showAllMenu();
+		
+		req.setAttribute("menus", menus);
+	}
+
+```
+
+4. MyMapper 인터페이스
+
+myMapper.xml과 연결을 위한 인터페이스를 설정한다.
+
+
+```java
+public interface MyMapper {
+
+	
+	// select (결과가 여러개)
+		//List
+	List<Menu> showAllMenu();
+```
+
+5. myMapper.xml
+
+* namespace에 풀패키지경로 써줄것
+
+* sql문 id에 interface에 작성한 함수이름과 같은 id로 작성할 것.
+
+```xml
+
+<mapper namespace="com.hs.smb.MyMapper">
+
+<select id="showAllMenu" resultType="com.hs.smb.Menu">
+	select * from menu01
+</select>
+
+```
+
+6.output view 설정
+
+```jsp
+
+<body>
+
+<h1>결과</h1>
+
+<c:forEach var="m" items="${menus }">
+<h3>메뉴명 : ${m.m_name } 가격 : ${m.m_price }
+<button onclick="del(${m.m_no})">삭제</button>
+<button onclick="update(${m.m_no})">수정</button>
+<button onclick="location.href='menu.modi.go?m_no=${m.m_no}'">수정(JSP)</button>
+<button onclick="location.href='menu.detail.go?m_no=${m.m_no}'">상세조회</button>
+</h3>
+
+</c:forEach>
+
+
+</body>
+```
+
+## 등록하기 (사진포함)
+
+1. view에서 만들기
+
+파일 업로드를 위해 enctype, post 설정이 필요하다  
+
+```jsp
+<h3>상품등록</h3>
+<form action="reg.product" enctype="multipart/form-data" method="post">
+
+ 품명: <input name="p_name"> <p>
+ 사진: <input name="p_img" type="file"> <p>
+ 가격: <input name="p_price"> <p>
+ 유통기한: <input name="p_exp" type="date"> <p>
+<button>등록</button> 
+```
+
+2. 홈컨트롤러
+
+
+* requestmapping 에 method post설정
+
+* 패러미터에 값 전달을 위한  객체 product p와, 결과값 표시를 위한 req 설정.
+
+
+
+```java
+
+@Autowired
+	private ProductDAO pDAO; 
+
+@RequestMapping(value = "/reg.product", method = RequestMethod.POST)
+	public String regProduct(Product p, HttpServletRequest req) {
+		
+		pDAO.regProduct(p, req);
+		pDAO.getAllProduct(req);
+		return "index";
+	}
+```
+
+3.DAO
+
+* 홈컨트롤러의 autowired의 연결을 위해 @service 어노테이션 선언(bean안 만들고 자동객체 생성)
+
+* sql매핑을 위한 sqlsession 객체 자동연결을위한 autowired선언(xml에 세팅되어 있기떄문에 자동연결)
+
+* multipart는 객체에 자동주입이 안되기때문에 따로 set해줘야함
+
+
+
+```java
+@Service
+public class ProductDAO {
+
+	@Autowired
+	SqlSession ss;
+
+public void regProduct(Product p, HttpServletRequest req) {
+
+		try {
+		String saveDirectory = req.getSession().getServletContext().getRealPath("resources/file");
+			MultipartRequest mr = new MultipartRequest
+					(req, saveDirectory, 1024 * 10245 * 30, "utf-8", new DefaultFileRenamePolicy());
+	
+	String name = 	mr.getParameter("p_name");
+	String img =	 mr.getFilesystemName("p_img");
+	String price =	mr.getParameter("p_price");
+	String exp =	mr.getParameter("p_exp");
+	
+	System.out.println(name);
+	System.out.println(price);
+	System.out.println(img);
+	System.out.println(exp);
+	
+	
+	SimpleDateFormat sdf = new SimpleDateFormat("yyyy-mm-dd");
+	
+	
+	p.setP_name(name);
+	p.setP_price(new BigDecimal(price) );
+	p.setP_img(img);
+	p.setP_exp(sdf.parse(exp));
+	
+	
+			
+	if(	ss.getMapper(ProductMapper.class).regProduct123(p)==1) {
+		
+		req.setAttribute("r", "등록성공");
+	}else {
+		req.setAttribute("r", "등록실패");
+		
+	}
+		
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+		}
+	}
+```
+
+4.sql실행을 위한 mapper및 mapperinterface 설정
+
+
+ProductMapper interface
+
+
+* db등록후 결과값 one row effected 이므로 int.
+
+```java
+public interface ProductMapper {
+
+	
+
+	int regProduct123(Product p);
+```
+
+productMapper.xml
+
+* id는 mapperinterface의 함수이름과 동일해야한다.
+
+* 등록이므로 parametertype 설정. 
+
+
+```xml
+
+<mapper namespace="com.hs.smb2.ProductMapper">
+
+<insert id="regProduct123" parameterType="com.hs.smb2.Product">
+
+insert into product02 values(product02_seq.nextval,#{p_name}, #{p_img}, #{p_price}, #{p_exp})
+</insert>
+
+```
+
+완료
+
+
+## 수정하기 (분기처리)
+
+
+
+
+
