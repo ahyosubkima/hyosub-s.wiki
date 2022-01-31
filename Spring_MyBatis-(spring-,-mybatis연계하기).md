@@ -416,3 +416,33 @@ where m_no = #{m_no}
 
 ```
 
+
+## Attribute 이름 설정시 주의점
+
+
+파라미터값을 받아서 작업한 메소드의 경우 setAttribute를 할 때,
+
+스프링이 자바 bean 이름과 같은 어트리뷰트 값 만들어주기 때문에 해당 이름으로 어트리뷰트를 쓰면 원하는 값이 나오지 않음
+
+```java
+public void detailMenu(Menu m, HttpServletRequest req) {
+		MyMapper mm = ss.getMapper(MyMapper.class);
+		Menu menu = mm.detailMenu(m);
+		System.out.println(menu.getM_no());
+		//System.out.println( menu.getM_name());
+		//System.out.println( menu.getM_price());
+		req.setAttribute("menu1", menu); // attribute명을 menu로 설정시 스프링이 자동생성한 어트리뷰트가 우선 된다 (덮어쓰기 안됨)
+
+```
+
+output view
+
+```jsp
+
+${menu.m_no } <!-- menu attribute를 써서 보내지 않아도 스프링에서 자동으로 만들어놓은 attribute가 있기때문에 출력이 된다. -->
+
+<td>${menu1['m_no']}</td>
+<td>${menu1['m_name']}</td>
+<td>${menu1['m_price']}</td>
+
+```
