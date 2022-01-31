@@ -260,6 +260,159 @@ insert into product02 values(product02_seq.nextval,#{p_name}, #{p_img}, #{p_pric
 ## 수정하기 (분기처리)
 
 
+1. url 도착주소부터 다르게해서 분기처리
+
+2. 도착 후 패러미터 값의 존재 유무에따리 분기처리
+
+3. mybatis dynamic query를 이용해 분기처리
+
+다양한 방법이 있으나 3번만 적음.
 
 
+view 페이지
+
+```jsp
+
+<!-- 가격만 수정하는 js -->
+<script type="text/javascript">
+function del(val){
+	
+	function update(noo){
+		let price = prompt("수정할가격?")
+		alert(price);
+		if (price != '' && price != null) {
+			location.href = 'menu.update.do?m_no='+noo+'&m_price='+price;
+		}
+}
+</script>
+
+<!-- 별도페이지 이동 -->
+<button onclick="location.href='menu.modi.go?m_no=${m.m_no}'">수정(JSP)</button>
+
+```
+
+update.jsp
+
+mybatis 동적 sql을 통해 메뉴 혹은 가격이 공백일 때도 sql변경 가능하도록 설정.
+
+```jsp
+<!-- 이름과 가격 둘다변경 가능 -->
+<form action="menu.update.do">
+	
+			메뉴명: <input name="m_name">
+			가격: <input name="m_price">
+			<input type="hidden" value="${param.m_no }" name="m_no"> 
+			<button>수정</button>
+			</form>
+```
+
+
+HomeController
+
+menu.update.do = menu.modi.do 
+(기존 수업내용 때문에 나누어져있는것. 같은내용)
+
+```
+
+@Controller
+public class HomeController {
+	
+	@Autowired //자동연결
+	private MDAO mDAO;
+
+@RequestMapping(value = "/menu.update.do", method = RequestMethod.GET)
+	public String updateMenuDo(Menu m, HttpServletRequest req) {
+		
+		mDAO.updateMenu(m ,req);
+		
+		mDAO.getAllMenu(req);
+		
+		//그래서 가고싶은 최종목적지
+		return "select";
+	}
+	@RequestMapping(value = "/menu.modi.go", method = RequestMethod.GET)
+	public String modiMenuGo(Menu m, HttpServletRequest req) {
+		
+		//update를 위한 별도 페이지로 이동
+		return "update";
+	}
+	@RequestMapping(value = "/menu.modi.do", method = RequestMethod.GET)
+	public String modiMenuDo(Menu m, HttpServletRequest req) {
+		
+		mDAO.updateMenu(m ,req);
+		
+		mDAO.getAllMenu(req);
+		//그래서 가고싶은 최종목적지
+		return "select";
+	}
+
+```
+
+ DAO
+
+```java
+
+@Service // 자동 객체생성을 위한 서비스 어노테이션
+public class MDAO {
+
+public void updateMenu(Menu m, HttpServletRequest req) {
+		//가격수정
+		MyMapper mm = 	ss.getMapper(MyMapper.class);
+		
+		int row = 0;
+		
+		
+		row = mm.updateMenu(m);
+				
+		if(row == 1) {
+			System.out.println("수정성공");
+			req.setAttribute("r", "수정성공");
+		}	else {
+			
+			req.setAttribute("r", "수정실패");
+		}
+	}
+
+```
+
+
+MyMapper interface
+
+```java
+
+int updateMenu(Menu m);
+
+```
+
+myMapper.xml
+
+* 동적 sql사용으로 여기서 분기처리.
+
+* m_name == null 이면 false(무시), m_name == ''(emptyString)이여도 무시.
+
+m_name이 값을 가잘 때만 변경된다.
+
+* set에 동적sql 사용시 set 태그를 사용해야한다.
+
+```xml
+<update id="updateMenu" parameterType="com.hs.smb.Menu">
+
+update menu01 
+<set>
+<if test="m_name !='' and m_name != null">
+	m_name = #{m_name}
+</if>
+
+<if test="m_name !='' and m_price != null">
+,
+</if>
+<if test="m_price != null">
+	m_price =#{m_price}
+</if>
+</set>
+where m_no = #{m_no}
+
+</update>
+
+```
 
